@@ -1,0 +1,10 @@
+"version"		"1"
+"integer_stats"
+{
+	"GI.lesson.Csgo_cycle_weapons_kb"		"16"
+	"GI.lesson.csgo_instr_explain_buyarmor"		"16"
+	"GI.lesson.csgo_instr_explain_buymenu"		"16"
+	"GI.lesson.csgo_instr_explain_plant_bomb"		"16"
+	"GI.lesson.csgo_instr_explain_reload"		"16"
+	"GI.lesson.version_number"		"16"
+}
