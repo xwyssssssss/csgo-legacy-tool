@@ -10,8 +10,8 @@ CS:GO Legacy（AppID 4465480）+ csgo_gc 的本地结算与养成工具：读取
 
 | 文件 | 用途 | 解压位置 | 下载 |
 |---|---|---|---|
-| `csgo_gc-windows-latest.zip` | csgo_gc 客户端（GC 模拟） | 游戏根目录，与 `csgo.exe` 同级 | [Releases](https://github.com/xwysssssss/csgo-legacy-tool/releases/latest) |
-| `【MySQL】CSGOBetterBots1.4.4整合包.zip` | SourceMod + 人机增强整合包 | 游戏根目录下的 `csgo\` 文件夹 | [Releases](https://github.com/xwysssssss/csgo-legacy-tool/releases/latest) |
+| `csgo_gc-windows-latest.zip` | csgo_gc 客户端（GC 模拟） | 游戏根目录，与 `csgo.exe` 同级 | [Releases](https://github.com/xwyssssssss/csgo-legacy-tool/releases/latest) |
+| `【MySQL】CSGOBetterBots1.4.4整合包.zip` | SourceMod + 人机增强整合包 | 游戏根目录下的 `csgo\` 文件夹 | [Releases](https://github.com/xwyssssssss/csgo-legacy-tool/releases/latest) |
 | `csgo_game.exe`、`bot_stuff.smx`、`autoexec.cfg`、`bot_stuff.cfg` | 本工具成品 | 见 Installation 第 3 步 | [release/](release) |
 
 以 Steam 默认安装路径为例，游戏根目录是：
@@ -39,7 +39,7 @@ csgo_gc 上游发布页：https://github.com/GT-610/csgo-gc/releases
 Install in this order. The **game root** is the folder that contains `csgo.exe`.
 
 ### 1. Install csgo_gc
-1. Download `csgo_gc-windows-latest.zip` from [Releases](https://github.com/xwysssssss/csgo-legacy-tool/releases/latest)
+1. Download `csgo_gc-windows-latest.zip` from [Releases](https://github.com/xwyssssssss/csgo-legacy-tool/releases/latest)
    (or the upstream [GT-610/csgo-gc releases](https://github.com/GT-610/csgo-gc/releases)).
 2. Extract it into the game root, so that `csgo_gc\` sits next to `csgo.exe`
    (for example `...\common\csgo legacy\csgo_gc\csgo_gc.dll`).
@@ -50,7 +50,7 @@ Install in this order. The **game root** is the folder that contains `csgo.exe`.
 
 ### 2. Install the bot mod pack (CSGOBetterBots 1.4.4)
 1. Download `【MySQL】CSGOBetterBots1.4.4整合包.zip` from
-   [Releases](https://github.com/xwysssssss/csgo-legacy-tool/releases/latest).
+   [Releases](https://github.com/xwyssssssss/csgo-legacy-tool/releases/latest).
 2. Extract it into the **`csgo`** folder (the one that contains `addons`, `cfg`,
    `materials`), not into the game root. For example:
    `...\common\csgo legacy\csgo\addons\sourcemod\`.
