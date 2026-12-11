@@ -4,6 +4,139 @@ CS:GO Legacy（AppID 4465480）+ csgo_gc 的本地结算与养成工具：读取
 结算经验、等级、金币、掉落、段位，并提供开箱、抽奖、商店、汰换、出售、磨损重生成、任务、签到、图鉴、
 统计、高光印记、历史记录等界面功能；建房前会按当前段位同步人机强度到 SourceMod 插件配置。
 
+## Downloads
+
+前置安装包统一放在本仓库的 Releases（单个附件上限 2 GB）：
+
+| 文件 | 用途 | 解压位置 | 下载 |
+|---|---|---|---|
+| `csgo_gc-windows-latest.zip` | csgo_gc 客户端（GC 模拟） | 游戏根目录，与 `csgo.exe` 同级 | [Releases](https://github.com/xwysssssss/csgo-legacy-tool/releases/latest) |
+| `【MySQL】CSGOBetterBots1.4.4整合包.zip` | SourceMod + 人机增强整合包 | 游戏根目录下的 `csgo\` 文件夹 | [Releases](https://github.com/xwysssssss/csgo-legacy-tool/releases/latest) |
+| `csgo_game.exe`、`bot_stuff.smx`、`autoexec.cfg`、`bot_stuff.cfg` | 本工具成品 | 见 Installation 第 3 步 | [release/](release) |
+
+以 Steam 默认安装路径为例，游戏根目录是：
+
+```
+D:\SteamLibrary\steamapps\common\csgo legacy\
+├─ csgo.exe
+├─ csgo_gc\                  ← csgo_gc 压缩包解压到这里
+└─ csgo\
+   ├─ addons\                ← 整合包解压到这里（不是游戏根目录）
+   ├─ cfg\
+   ├─ materials\
+   └─ ...
+```
+
+csgo_gc 上游发布页：https://github.com/GT-610/csgo-gc/releases
+
+> GitHub 会自动去掉附件名里的特殊字符，Releases 里显示为
+> `MySQL.CSGOBetterBots1.4.4.zip` 和 `csgo_gc-windows-latest.zip`，内容相同。
+
+> Releases 里还没挂附件时，上表链接会跳到 Releases 首页，先按下面的安装顺序准备好文件即可。
+
+## Installation
+
+Install in this order. The **game root** is the folder that contains `csgo.exe`.
+
+### 1. Install csgo_gc
+1. Download `csgo_gc-windows-latest.zip` from [Releases](https://github.com/xwysssssss/csgo-legacy-tool/releases/latest)
+   (or the upstream [GT-610/csgo-gc releases](https://github.com/GT-610/csgo-gc/releases)).
+2. Extract it into the game root, so that `csgo_gc\` sits next to `csgo.exe`
+   (for example `...\common\csgo legacy\csgo_gc\csgo_gc.dll`).
+3. Overwrite `csgo.exe` and `srcds.exe` with the launchers from the archive
+   (they load `csgo_gc.dll`).
+4. Check that `csgo_gc\csgo_gc.dll`, `config.txt`, `price_sheet.txt` and the
+   loot lists exist.
+
+### 2. Install the bot mod pack (CSGOBetterBots 1.4.4)
+1. Download `【MySQL】CSGOBetterBots1.4.4整合包.zip` from
+   [Releases](https://github.com/xwysssssss/csgo-legacy-tool/releases/latest).
+2. Extract it into the **`csgo`** folder (the one that contains `addons`, `cfg`,
+   `materials`), not into the game root. For example:
+   `...\common\csgo legacy\csgo\addons\sourcemod\`.
+   If you extract it into the game root instead, you will get
+   `...\common\csgo legacy\addons\` and SourceMod will not load.
+3. After extraction you should have `csgo\addons\metamod`,
+   `csgo\addons\sourcemod`, `csgo\cfg\sourcemod` and `csgo\botprofile.db`.
+4. The pack already bundles SourceMod 1.12, MetaMod, the required extensions
+   (`dhooks`, `PTaH`, `sdkhooks`, `sdktools`, `cleaner`) and plugins
+   (`eItems`, `navmesh`, `botmimic`, `bot_steamids`, `bot_inventory`, `weapons`,
+   ...), plus `addons\sourcemod\data\bot_info.json`.
+5. This is the MySQL build: `kento_rankme`, `gloves` and `csgo_weaponstickers`
+   expect a MySQL server. Without one they only print connection errors and do
+   not affect local bot matches. Edit `csgo\cfg\sourcemod\kento.rankme.cfg` to
+   configure it, or remove those plugins for a clean log.
+
+### 3. Deploy this tool
+
+| Copy from | To |
+|---|---|
+| `release/csgo_game.exe` | Game root (next to `csgo.exe`) |
+| `release/bot_stuff.smx` | `csgo/addons/sourcemod/plugins/` |
+| `release/bot_stuff.cfg` | `csgo/addons/sourcemod/configs/` |
+| `release/autoexec.cfg` | `csgo/cfg/` |
+| `gc_original/*` | `csgo_gc/` |
+
+All destinations are relative to the game root. With the example path above:
+
+```
+D:\SteamLibrary\steamapps\common\csgo legacy\csgo_game.exe
+D:\SteamLibrary\steamapps\common\csgo legacy\csgo\addons\sourcemod\plugins\bot_stuff.smx
+D:\SteamLibrary\steamapps\common\csgo legacy\csgo\addons\sourcemod\configs\bot_stuff.cfg
+D:\SteamLibrary\steamapps\common\csgo legacy\csgo\cfg\autoexec.cfg
+D:\SteamLibrary\steamapps\common\csgo legacy\csgo_gc\
+```
+
+If you already have your own `csgo_gc/config.txt` or `inventory.txt`, keep them;
+do not overwrite your own progress. `bot_stuff.cfg` is rewritten by the tool
+before every match, so the shipped one is only a starting point.
+The `bot_stuff.smx` from the mod pack is the original 1.4.4 build and is
+replaced by `release/bot_stuff.smx` here.
+
+### 4. Enable logging
+
+`csgo/cfg/autoexec.cfg` must contain:
+
+```
+log on
+developer 0
+```
+
+Without `log on`, `console.log` will not contain player/kill/score lines and
+automatic settlement cannot work.
+
+### 5. Steam launch options
+
+```
+-insecure -condebug -netconport 21212
+```
+
+### 6. First run
+1. Double-click `csgo_game.exe` in the game root.
+2. Enter your SteamID: `STEAM_X:Y:Z` or a 17-digit SteamID64.
+   It is saved to `csgo_gc_save/steamid.txt`; no account is hardcoded.
+3. Pick a mode and map, then start the match.
+4. After the match ends, the result is settled automatically and the local
+   server is closed after 12 seconds.
+
+All generated data (save, backups, logs, session snapshots) stays in
+`csgo_gc_save/` next to the game executable.
+
+### 7. Updating
+Replace `csgo_game.exe`, `bot_stuff.smx` and `bot_stuff.cfg` with the new release
+files. Your data in `csgo_gc_save/` is kept.
+
+### 8. Build from source (optional)
+```
+pip install -r requirements.txt
+python src/main.py            # run from source
+powershell -File scripts/build.ps1   # package and deploy with PyInstaller
+```
+
+The SourceMod plugin source is in `plugin/bot_stuff.sp`. Compile it with
+SourceMod 1.12 `spcomp64` and include paths that contain `eItems`, `smlib`,
+`navmesh`, `dhooks`, `botmimic`, `PTaH`, `bot_steamids` and `kento_rankme`.
+
 ## 目录结构
 
 ```
